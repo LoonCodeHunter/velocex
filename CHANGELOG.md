@@ -13,4 +13,4 @@
 - ESM, CommonJS and dual-mode TypeScript declaration builds.
 - MIT licensing, user-focused package guidance, and a standalone interactive API website.
 
-This is the initial 0.1.0 release line. Package builds and checks do not publish to npm or deploy the website.
+This is the initial 0.1.0 release line.
