@@ -1,0 +1,14 @@
+export { bind, adapt } from './binding.js';
+export type { BindingOptions, BindingDescriptor } from './binding.js';
+export { AdapterRegistry } from './registry.js';
+export type { RegisteredAdapter } from './registry.js';
+export { createAdapter } from './adapter.js';
+export type { AdapterCategory, AdapterDefinition, VelocexAdapter } from './adapter.js';
+export { AdapterResolver } from './resolver.js';
+export { AdapterCapabilities, hasCapabilities, missingCapabilities } from './capabilities.js';
+export type { AdapterCapability } from './capabilities.js';
+export { HookAdapter, FunctionAdapter, ReactAdapter, AriaAdapter, DOMAdapter, PhysicsAdapter, RendererAdapter } from './factory.js';
+export { Adapter } from './adapter.js';
+export { registerAdapter, unregisterAdapter, resolveAdapter, defaultAdapterRegistry } from './global-registry.js';
+export { createNamespaceBridge } from './namespace.js';
+export type { NamespaceBridge } from './namespace.js';
