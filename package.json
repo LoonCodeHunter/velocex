@@ -1,0 +1,410 @@
+{
+  "name": "velocex",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Framework-independent state, motion orchestration, numerical primitives, and adapters for interactive JavaScript applications.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LoonCodeHunter/velocex.git"
+  },
+  "homepage": "https://github.com/LoonCodeHunter/velocex#readme",
+  "bugs": {
+    "url": "https://github.com/LoonCodeHunter/velocex/issues"
+  },
+  "keywords": [
+    "react",
+    "state-management",
+    "motion",
+    "animation",
+    "interoperability",
+    "adapters",
+    "vectors",
+    "physics",
+    "typescript",
+    "framework-independent"
+  ],
+  "sideEffects": false,
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.cts",
+        "default": "./dist/cjs/index.cjs"
+      },
+      "default": "./dist/esm/index.js"
+    },
+    "./core": {
+      "types": "./dist/types/core/index.d.ts",
+      "import": {
+        "types": "./dist/types/core/index.d.ts",
+        "default": "./dist/esm/core/index.js"
+      },
+      "require": {
+        "types": "./dist/types/core/index.d.cts",
+        "default": "./dist/cjs/core/index.cjs"
+      },
+      "default": "./dist/esm/core/index.js"
+    },
+    "./math": {
+      "types": "./dist/types/core/math.d.ts",
+      "import": {
+        "types": "./dist/types/core/math.d.ts",
+        "default": "./dist/esm/core/math.js"
+      },
+      "require": {
+        "types": "./dist/types/core/math.d.cts",
+        "default": "./dist/cjs/core/math.cjs"
+      },
+      "default": "./dist/esm/core/math.js"
+    },
+    "./nd": {
+      "types": "./dist/types/nd/index.d.ts",
+      "import": {
+        "types": "./dist/types/nd/index.d.ts",
+        "default": "./dist/esm/nd/index.js"
+      },
+      "require": {
+        "types": "./dist/types/nd/index.d.cts",
+        "default": "./dist/cjs/nd/index.cjs"
+      },
+      "default": "./dist/esm/nd/index.js"
+    },
+    "./physics": {
+      "types": "./dist/types/physics/index.d.ts",
+      "import": {
+        "types": "./dist/types/physics/index.d.ts",
+        "default": "./dist/esm/physics/index.js"
+      },
+      "require": {
+        "types": "./dist/types/physics/index.d.cts",
+        "default": "./dist/cjs/physics/index.cjs"
+      },
+      "default": "./dist/esm/physics/index.js"
+    },
+    "./motion": {
+      "types": "./dist/types/motion/index.d.ts",
+      "import": {
+        "types": "./dist/types/motion/index.d.ts",
+        "default": "./dist/esm/motion/index.js"
+      },
+      "require": {
+        "types": "./dist/types/motion/index.d.cts",
+        "default": "./dist/cjs/motion/index.cjs"
+      },
+      "default": "./dist/esm/motion/index.js"
+    },
+    "./sequences": {
+      "types": "./dist/types/sequences/index.d.ts",
+      "import": {
+        "types": "./dist/types/sequences/index.d.ts",
+        "default": "./dist/esm/sequences/index.js"
+      },
+      "require": {
+        "types": "./dist/types/sequences/index.d.cts",
+        "default": "./dist/cjs/sequences/index.cjs"
+      },
+      "default": "./dist/esm/sequences/index.js"
+    },
+    "./variations": {
+      "types": "./dist/types/variations/index.d.ts",
+      "import": {
+        "types": "./dist/types/variations/index.d.ts",
+        "default": "./dist/esm/variations/index.js"
+      },
+      "require": {
+        "types": "./dist/types/variations/index.d.cts",
+        "default": "./dist/cjs/variations/index.cjs"
+      },
+      "default": "./dist/esm/variations/index.js"
+    },
+    "./adapters": {
+      "types": "./dist/types/adapters/index.d.ts",
+      "import": {
+        "types": "./dist/types/adapters/index.d.ts",
+        "default": "./dist/esm/adapters/index.js"
+      },
+      "require": {
+        "types": "./dist/types/adapters/index.d.cts",
+        "default": "./dist/cjs/adapters/index.cjs"
+      },
+      "default": "./dist/esm/adapters/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": {
+        "types": "./dist/types/react/index.d.ts",
+        "default": "./dist/esm/react/index.js"
+      },
+      "require": {
+        "types": "./dist/types/react/index.d.cts",
+        "default": "./dist/cjs/react/index.cjs"
+      },
+      "default": "./dist/esm/react/index.js"
+    },
+    "./react-aria": {
+      "types": "./dist/types/react-aria/index.d.ts",
+      "import": {
+        "types": "./dist/types/react-aria/index.d.ts",
+        "default": "./dist/esm/react-aria/index.js"
+      },
+      "require": {
+        "types": "./dist/types/react-aria/index.d.cts",
+        "default": "./dist/cjs/react-aria/index.cjs"
+      },
+      "default": "./dist/esm/react-aria/index.js"
+    },
+    "./motion-driver": {
+      "types": "./dist/types/motion-driver/index.d.ts",
+      "import": {
+        "types": "./dist/types/motion-driver/index.d.ts",
+        "default": "./dist/esm/motion-driver/index.js"
+      },
+      "require": {
+        "types": "./dist/types/motion-driver/index.d.cts",
+        "default": "./dist/cjs/motion-driver/index.cjs"
+      },
+      "default": "./dist/esm/motion-driver/index.js"
+    },
+    "./interaction": {
+      "types": "./dist/types/interaction/index.d.ts",
+      "import": {
+        "types": "./dist/types/interaction/index.d.ts",
+        "default": "./dist/esm/interaction/index.js"
+      },
+      "require": {
+        "types": "./dist/types/interaction/index.d.cts",
+        "default": "./dist/cjs/interaction/index.cjs"
+      },
+      "default": "./dist/esm/interaction/index.js"
+    },
+    "./ui": {
+      "types": "./dist/types/ui/index.d.ts",
+      "import": {
+        "types": "./dist/types/ui/index.d.ts",
+        "default": "./dist/esm/ui/index.js"
+      },
+      "require": {
+        "types": "./dist/types/ui/index.d.cts",
+        "default": "./dist/cjs/ui/index.cjs"
+      },
+      "default": "./dist/esm/ui/index.js"
+    },
+    "./performance": {
+      "types": "./dist/types/performance/index.d.ts",
+      "import": {
+        "types": "./dist/types/performance/index.d.ts",
+        "default": "./dist/esm/performance/index.js"
+      },
+      "require": {
+        "types": "./dist/types/performance/index.d.cts",
+        "default": "./dist/cjs/performance/index.cjs"
+      },
+      "default": "./dist/esm/performance/index.js"
+    },
+    "./devtools": {
+      "types": "./dist/types/devtools/index.d.ts",
+      "import": {
+        "types": "./dist/types/devtools/index.d.ts",
+        "default": "./dist/esm/devtools/index.js"
+      },
+      "require": {
+        "types": "./dist/types/devtools/index.d.cts",
+        "default": "./dist/cjs/devtools/index.cjs"
+      },
+      "default": "./dist/esm/devtools/index.js"
+    },
+    "./strings": {
+      "types": "./dist/types/strings/index.d.ts",
+      "import": {
+        "types": "./dist/types/strings/index.d.ts",
+        "default": "./dist/esm/strings/index.js"
+      },
+      "require": {
+        "types": "./dist/types/strings/index.d.cts",
+        "default": "./dist/cjs/strings/index.cjs"
+      },
+      "default": "./dist/esm/strings/index.js"
+    },
+    "./collections": {
+      "types": "./dist/types/collections/index.d.ts",
+      "import": {
+        "types": "./dist/types/collections/index.d.ts",
+        "default": "./dist/esm/collections/index.js"
+      },
+      "require": {
+        "types": "./dist/types/collections/index.d.cts",
+        "default": "./dist/cjs/collections/index.cjs"
+      },
+      "default": "./dist/esm/collections/index.js"
+    },
+    "./events": {
+      "types": "./dist/types/events/index.d.ts",
+      "import": {
+        "types": "./dist/types/events/index.d.ts",
+        "default": "./dist/esm/events/index.js"
+      },
+      "require": {
+        "types": "./dist/types/events/index.d.cts",
+        "default": "./dist/cjs/events/index.cjs"
+      },
+      "default": "./dist/esm/events/index.js"
+    },
+    "./geometry": {
+      "types": "./dist/types/geometry/index.d.ts",
+      "import": {
+        "types": "./dist/types/geometry/index.d.ts",
+        "default": "./dist/esm/geometry/index.js"
+      },
+      "require": {
+        "types": "./dist/types/geometry/index.d.cts",
+        "default": "./dist/cjs/geometry/index.cjs"
+      },
+      "default": "./dist/esm/geometry/index.js"
+    },
+    "./cli": {
+      "types": "./dist/types/cli/index.d.ts",
+      "import": {
+        "types": "./dist/types/cli/index.d.ts",
+        "default": "./dist/esm/cli/index.js"
+      },
+      "require": {
+        "types": "./dist/types/cli/index.d.cts",
+        "default": "./dist/cjs/cli/index.cjs"
+      },
+      "default": "./dist/esm/cli/index.js"
+    },
+    "./react-dom": {
+      "types": "./dist/types/react-dom/index.d.ts",
+      "import": {
+        "types": "./dist/types/react-dom/index.d.ts",
+        "default": "./dist/esm/react-dom/index.js"
+      },
+      "require": {
+        "types": "./dist/types/react-dom/index.d.cts",
+        "default": "./dist/cjs/react-dom/index.cjs"
+      },
+      "default": "./dist/esm/react-dom/index.js"
+    }
+  },
+  "bin": {
+    "velocex": "./bin/velocex.mjs"
+  },
+  "files": [
+    "dist/**",
+    "bin/**",
+    "examples/**",
+    "docs/**",
+    "favicon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check && npm test",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "typecheck": "tsc -p tsconfig.consumer.json && tsc -p tsconfig.node-consumer.json && tsc -p tsconfig.require-consumer.json && tsc -p tsconfig.examples.json",
+    "check": "npm run build && npm run typecheck && node scripts/check.mjs && npm run check:docs",
+    "demo": "npm run build && node examples/demo.mjs",
+    "pack:check": "npm pack --dry-run",
+    "benchmark": "npm run build && node benchmarks/run.mjs",
+    "doctor": "node bin/velocex.mjs doctor",
+    "check:docs": "node scripts/check-doc-links.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "dist/types/index.d.ts"
+      ],
+      "core": [
+        "dist/types/core/index.d.ts"
+      ],
+      "math": [
+        "dist/types/core/math.d.ts"
+      ],
+      "nd": [
+        "dist/types/nd/index.d.ts"
+      ],
+      "physics": [
+        "dist/types/physics/index.d.ts"
+      ],
+      "motion": [
+        "dist/types/motion/index.d.ts"
+      ],
+      "sequences": [
+        "dist/types/sequences/index.d.ts"
+      ],
+      "variations": [
+        "dist/types/variations/index.d.ts"
+      ],
+      "adapters": [
+        "dist/types/adapters/index.d.ts"
+      ],
+      "react": [
+        "dist/types/react/index.d.ts"
+      ],
+      "react-aria": [
+        "dist/types/react-aria/index.d.ts"
+      ],
+      "motion-driver": [
+        "dist/types/motion-driver/index.d.ts"
+      ],
+      "interaction": [
+        "dist/types/interaction/index.d.ts"
+      ],
+      "ui": [
+        "dist/types/ui/index.d.ts"
+      ],
+      "performance": [
+        "dist/types/performance/index.d.ts"
+      ],
+      "devtools": [
+        "dist/types/devtools/index.d.ts"
+      ],
+      "strings": [
+        "dist/types/strings/index.d.ts"
+      ],
+      "collections": [
+        "dist/types/collections/index.d.ts"
+      ],
+      "events": [
+        "dist/types/events/index.d.ts"
+      ],
+      "geometry": [
+        "dist/types/geometry/index.d.ts"
+      ],
+      "cli": [
+        "dist/types/cli/index.d.ts"
+      ],
+      "react-dom": [
+        "dist/types/react-dom/index.d.ts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+export interface FocusOptions { readonly selector?: string; readonly loop?: boolean; readonly orientation?: 'horizontal' | 'vertical' | 'both'; }
+const DEFAULT_SELECTOR = '[data-velocex-focusable],button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+export function getFocusable(container: ParentNode, selector = DEFAULT_SELECTOR): HTMLElement[] { return [...container.querySelectorAll<HTMLElement>(selector)].filter(element => !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true'); }
+export class RovingFocusManager {
+  #index = 0;
+  constructor(private readonly container: HTMLElement, private readonly options: FocusOptions = {}) { this.refresh(); }
+  refresh(): readonly HTMLElement[] { const items = getFocusable(this.container, this.options.selector); this.#index = Math.min(this.#index, Math.max(0, items.length - 1)); items.forEach((item, index) => item.tabIndex = index === this.#index ? 0 : -1); return items; }
+  focus(index: number): boolean { const items = this.refresh(); if (!items.length) return false; const next = this.options.loop ? (index + items.length) % items.length : Math.max(0, Math.min(items.length - 1, index)); this.#index = next; items.forEach((item, i) => item.tabIndex = i === next ? 0 : -1); items[next]!.focus(); return true; }
+  move(delta: number): boolean { if (!Number.isSafeInteger(delta)) throw new TypeError('delta must be an integer'); return this.focus(this.#index + delta); }
+  handleKey(event: KeyboardEvent): boolean { const orientation = this.options.orientation ?? 'both'; const next = orientation !== 'vertical' && ['ArrowRight', 'ArrowLeft'].includes(event.key); const previous = orientation !== 'vertical' && ['ArrowLeft', 'ArrowRight'].includes(event.key); if (next && event.key === 'ArrowRight') { event.preventDefault(); return this.move(1); } if (previous && event.key === 'ArrowLeft') { event.preventDefault(); return this.move(-1); } if (orientation !== 'horizontal' && event.key === 'ArrowDown') { event.preventDefault(); return this.move(1); } if (orientation !== 'horizontal' && event.key === 'ArrowUp') { event.preventDefault(); return this.move(-1); } if (event.key === 'Home') { event.preventDefault(); return this.focus(0); } if (event.key === 'End') { event.preventDefault(); return this.focus(this.refresh().length - 1); } return false; }
+}
+export function focusFirst(container: ParentNode): boolean { const first = getFocusable(container)[0]; first?.focus(); return Boolean(first); }
+export function focusLast(container: ParentNode): boolean { const items = getFocusable(container); const last = items.at(-1); last?.focus(); return Boolean(last); }

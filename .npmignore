@@ -1,0 +1,15 @@
+# package.json files allowlist controls publication; keep dist and user documentation.
+/src/
+/tests/
+/benchmarks/
+/.github/
+/scripts/
+/docs-site-starter/
+/structure.txt
+/INSTRUCTIONS.md
+*.zip
+*.tgz
+*.log
+.env*
+coverage/
+node_modules/
